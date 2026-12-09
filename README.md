@@ -6,7 +6,6 @@
 - [文献目录与收录标准](papers.md)
 - [第二轮新增证据](papers.md#wave-2)
 - [相关分类仓库](#related-lists)
-- [Lingjing 论文精读](#lingjing)
 - [评测与条目规则](#evaluation)
 - [第一轮阅读顺序](#reading)
 
@@ -45,39 +44,6 @@
 | [World Model Simulators](https://github.com/AtongWang/world-model-simulators) · [OpenEnvision World Modeling](https://github.com/OpenEnvision/Awesome-World-Modeling) | 前者用传统仿真器能力组织生成式世界模型，后者提供通用世界模型分类和阅读指南 | 区分场景构建、物理、交互、可控性和评测证据 |
 
 主目录按论文验证的研究问题组织。交通、物流、巡检和规划可以跨章节对照。目录与阅读索引的组织方式沿用同系列的两份文献地图。 [频域医学影像](https://github.com/zerong7777-boop/awesome-frequency-domain-medical-imaging) · [fMRI 编码与解码](https://github.com/zerong7777-boop/awesome-fmri-encoding-decoding)
-
-<a id="lingjing"></a>
-## Lingjing 论文精读
-
-Li 等人的 *Lingjing* 是城市多具身仿真与评测平台论文。原文的三种组织结构分别回答三个问题。 [论文全文 v1](https://arxiv.org/html/2608.08045v1) · [项目主页](https://lingjing-sim.com/) · [公开实现](https://github.com/seanlxh/Air-Lingjing)
-
-### 表 1 描述仿真与评测平台谱系
-
-| 原表领域（中文转述） | 代表系统（节选） | 主要关注点 |
-| --- | --- | --- |
-| 室内具身 | Habitat、iGibson | 室内场景的导航与交互 |
-| 物理仿真 | OmniGibson、Isaac Sim、Genesis | 机器人姿态、物理状态和交互 |
-| 驾驶仿真 | CARLA、MetaDrive | 道路、交通参与者与驾驶行为 |
-| Minecraft | MineDojo、Voyager | 游戏状态、物品与开放技能 |
-| 社会仿真 | Generative Agents、MindCraft、Project Sid | 语言、记忆、社会互动 |
-| 开放世界 | SimWorld | 程序化开放环境中的实体和任务 |
-| 城市具身 | MetaUrban、EmbodiedCity、UrbanVideo-Bench、CityEQA | 城市感知、空间推理、导航与任务评测 |
-| 城市人口 | UGI、OpenCity、CitySim、MobileCity、CAMS | 居民日程、移动轨迹、群体行为 |
-| 城市多智能体 | Lingjing | 共享状态中的异构具身、任务协调与可回放归因 |
-
-表 1 有六个维度可沿用为**平台比较字段**。它们是状态演化的时间范围、状态表示、智能体类型、通信方式、协作关系证据和失败归因。第一个维度回答城市状态随什么过程演化，物理保真度需要单独记录。原表将城市视频 benchmark 和可交互平台放在同一领域，条目另外标明离线或闭环。论文提及的更广义 taxonomy 是 *Embodied Multi-Agent Systems: A Review*，即参考文献 [22]。 [Lingjing §2、表 1 与参考文献](https://arxiv.org/html/2608.08045v1#S2) · [具身多智能体综述](https://www.ieee-jas.com/en/article/doi/10.1109/JAS.2025.125552)
-
-### 图 2 描述系统架构
-
-**城市物理环境 → 共享运行基础设施 → 异构智能体。** 城市环境将 AirSim、CARLA、MuJoCo 对齐到 Cesium 地理坐标框架，以 Unreal 渲染。基础设施在同一时间步分派动作和消息、同步状态、判定任务并记录回放。智能体按统一接口读取视觉和结构化观察，再通过策略发出下一步动作或消息。论文用多引擎同步的状态演化支撑闭环。 [Lingjing §3](https://arxiv.org/html/2608.08045v1#S3)
-
-### 表 2 描述任务、能力和协作
-
-- **任务。** 9 项任务含地面导航、桥梁巡检、末端配送、工业灭火、管道维修、空地火情响应、拥堵重规划、海上搜救和城市物流调度。
-- **能力标签。** 定位、导航、规划、视觉感知、协同。
-- **协作关系。** 信息交接、互补协作、资源竞争、定向引导、前置依赖。星型和广播描述消息走哪条路，关系标签描述任务如何依赖其他主体。例如无人机发现拥堵，把信息交给车辆，车辆到站以后由机器狗完成末端交付。
-
-评测用引擎确认任务成功和子任务进度。论文用相同实例和固定模型比较通信方式，在物流调度上星型更有利，在海上搜救中广播更有利。追踪三类任务的**发现 → 定位 → 交接 → 执行**时，从发现到正确定位是其中最大的单阶段流失。结论对应论文中的任务、模型和预算。 [Lingjing §4–5](https://arxiv.org/html/2608.08045v1#S4)
 
 <a id="evaluation"></a>
 ## 评测与条目规则
