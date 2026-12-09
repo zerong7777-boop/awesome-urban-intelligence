@@ -1,6 +1,6 @@
 # Urban Intelligence: From World Modeling to Agentic Simulation and Embodied Systems
 
-城市智能研究文献集，涵盖城市空间表示与仿真、具身智能体、人群行为与出行，以及城市服务和决策。论文目录提供发表出处、主要贡献与实验发现。[浏览论文目录](papers.md)
+城市智能研究文献集，涵盖城市空间表示与仿真、具身智能体、人群行为与出行，以及城市服务和决策。[论文目录](papers.md) · [研究瓶颈与开放问题](research-questions.md)
 
 ## 研究方向
 
